@@ -4,10 +4,10 @@ pilt1
 A;Geneetik – aitab uurida haigustekitaja geneetilist materjali ja avastada selle muutusi.;raha;-1;tarkus;+1;2
 B;Andmeanalüütik – aitab analüüsida haiguse levikut ja leida nakatumisega seotud mustreid.;raha;-1;tarkus;+1;2
 2
-Haiglatesse saabub järjest rohkem sarnaste sümptomitega patsiente. Haiguse põhjustaja on veel teadmata. Millest uurimist alustad?
+Haiglatesse saabub järjest rohkem sarnaste sümptomitega patsiente. Haigust põhjustav uus viirus on tuvastatud, kuid selle omadusi on veel vähe uuritud. Millest uurimist alustad?
 pilt2
-A;Uurida patsientidelt võetud proove, et tuvastada võimalik haigustekitaja.;raha;-1;tarkus;+2;3
-B;Analüüsida haigestunute kontakte ja liikumist, et leida võimalik ühine nakkusallikas.;tarkus;+1;karisma;+1;3 
+A;Uurida patsientidelt võetud proove, et saada rohkem teavet viiruse omaduste kohta.;raha;-1;tarkus;+2;3
+B;Analüüsida haigestunute kontakte ja liikumist, et leida võimalik ühine nakkusallikas.;tarkus;+1;3 
 3
 Viimase kahe päeva jooksul on kinnitatud haigusjuhtude arv vähenenud. Samal ajal on aga tehtud ka vähem teste. Kuidas tõlgendada haigusjuhtude arvu vähenemist ja mida edasi teha?
 pilt3
