@@ -12,7 +12,7 @@ B;Analüüsida haigestunute kontakte ja liikumist, et leida võimalik ühine nak
 Viimase kahe päeva jooksul on kinnitatud haigusjuhtude arv vähenenud. Samal ajal on aga tehtud ka vähem teste. Kuidas tõlgendada haigusjuhtude arvu vähenemist ja mida edasi teha?
 pilt3
 A;Suunata rohkem teste piirkondadesse, kus inimesi on seni vähe testitud.;raha;-2;tarkus;+2;4
-B;Jätkata haiglaravi vajavate ja raskete haigusjuhtude jälgimist.;tarkus;+1;tervis;+1;aeg;-1;4
+B;Jätkata haiglaravi vajavate ja raskete haigusjuhtude jälgimist.;tarkus;+1;aeg;-1;4
 4
 Laboril on võimalik kasutada kahte erinevat uurimismeetodit, kuid raha jätkub ainult ühe jaoks. Millise uurimismeetodi valid?
 pilt4
@@ -26,8 +26,8 @@ B;Kontrollida, kuidas uuringud läbi viidi ja millised inimesed valimisse kuulus
 6
 Labori eelarve hakkab ammenduma. Kuhu investeerid allesjäänud raha?
 pilt6
-A;Osta kaasaegsemad seadmed, mis aitaksid edasisi uuringuid kiirendada.;raha;-3;tarkus;+1;7
-B;Palgata rohkem spetsialiste, et mitme uurimisülesandega saaks korraga tegeleda.;raha;-2;karisma;+1;7 
+A;Osta kaasaegsemad seadmed, mis aitaksid edasisi uuringuid kiirendada.;raha;-3;aeg;+1;tarkus;+1;7
+B;Palgata rohkem spetsialiste, et mitme uurimisülesandega saaks korraga tegeleda.;raha;-2;aeg;+1;7 
 7
 Edasiste uuringute käigus on õnnestunud määrata viiruse genoom. Nüüd saab meeskond alustada vaktsiinikandidaadi väljatöötamist. Raha jätkub aga ainult ühe tehnoloogia kasutamiseks. Millise vaktsiinitehnoloogia valid?
 pilt7
@@ -61,7 +61,7 @@ B;Suunata ressursid kõige haavatavamate inimeste kaitsmisele, et vähendada ras
 10a
 Testimisvõimekuse suurendamine on tekitanud laborites suure töökoormuse. Proovide analüüsimine võtab liiga kaua aega. Kuidas olukorda lahendada?
 pilt10.1
-A;Palgata täiendavaid laboritöötajaid;raha;-2;tarkus;+2;aeg;-1;11
+A;Palgata täiendavaid laboritöötajaid;raha;-2;tarkus;+2;11
 B;Seada proovide analüüsimisel prioriteedid;raha;-1;tarkus;+1;aeg;+1;11
 10b
 Riskirühmade kaitsmiseks võetud meetmed ei jõua kõigi abivajajateni. Eriti keeruline on kodust lahkuda mittesaavatel inimestel. Kuidas olukorda parandada?
@@ -80,16 +80,16 @@ A;Suurendada uuringus osalejate arvu, et saada usaldusväärsemaid andmeid vakts
 B;Pikendada uuringus osalejate jälgimisperioodi, et koguda rohkem andmeid kaitse kestuse ja võimalike kõrvaltoimete kohta.;raha;-1;aeg;-1;tarkus;+2;13
 13
 Vaktsiin on läbinud vajalikud uuringud ja saanud kasutusloa. Esimene vaktsiinipartii on saabunud, kuid doose ei jätku kõigile. Keda tuleks esmajärjekorras vaktsineerida?
-pilt12
+pilt13
 A;Vaktsineerida esmajärjekorras inimesi, kellel on suurim risk raskelt haigestuda.;tervis;+2;14
 B;Vaktsineerida esmajärjekorras töötajaid, kellel on suur kokkupuuteoht nakkusega.;tervis;+1;karisma;+1;14 
 14
 Uute haigusjuhtude arv langeb. Siiski pole veel teada, kas olukord on püsivalt paranenud. Mida soovitad selles olukorras teha?
-pilt13
+pilt14
 A;Vähendada järk-järgult erakorralisi meetmeid, et vabastada ressursse teiste tervishoiuvajaduste jaoks.;raha;+2;tervis;-1;aeg;+1;15 
 B;Jätkata intensiivset seiret, et võimalikku uut haiguslainet võimalikult vara märgata.;raha;-1;tarkus;+1;tervis;+1;15
 15
 Teadusrühmal jätkub raha veel ainult ühe projekti jaoks. Millise teadusprojekti valid?
-pilt14
+pilt15
 A;Uurida, kui kaua püsib vaktsineerimisjärgne kaitse.;raha;-1;tarkus;+2;LÕPP 
 B;Jätkata viiruse geneetilist seiret, et jälgida uute variantide tekkimist.;raha;-1;tarkus;+2;LÕPP
