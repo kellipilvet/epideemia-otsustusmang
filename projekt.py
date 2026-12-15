@@ -1,5 +1,7 @@
 from tkinter import *
 from tkinter import ttk
+# teek piltide avamiseks ja teisendamiseks
+from PIL import Image, ImageTk
 
 
 #FUNKTSIOONID#
@@ -26,6 +28,17 @@ def failist_sõnastikku(failinimi):
             sõnastik[samm] = järjend
 
     return sõnastik
+
+
+def näita_pilti(failinimi):
+    """Lisab JPG-formaadis pildi aknasse."""
+    pilt = Image.open(failinimi)
+    pilt.thumbnail((500, 300))
+    foto = ImageTk.PhotoImage(pilt)
+
+    pildi_label.config(image=foto)
+    pildi_label.image = foto
+    pildi_label.grid()
 
 
 def leia_valiku_parameetrid(sõnastik, sammu_võti, valiku_võti):
@@ -61,18 +74,20 @@ def kontrolli_ressursse(ressursid):
 
 
 def määra_lõpp(ressursid):
-    """Määrab mängu lõpu mängija ressursside põhjal."""
+    """Määrab mängu lõpu mängija ressursside ja näitajate põhjal."""
     if kontrolli_ressursse(ressursid) == False:
-        return "halb lõpp"
+        return "HALB LÕPP"
 
-    tulemus = 0
-    for ressurss in ressursid:
-        tulemus += ressursid[ressurss]
-
-    if tulemus >= 32:
+    if (ressursid["tarkus"] >= 16 and
+        ressursid["tervis"] >= 4 and
+        ressursid["karisma"] >= 2):
         return "PARIM LÕPP"
-    elif tulemus >= 29:
+
+    elif (ressursid["tarkus"] >= 14 and
+          ressursid["tervis"] >= 2 and
+          ressursid["karisma"] >= 1):
         return "HEA LÕPP"
+
     else:
         return "HALB LÕPP"
 
@@ -129,13 +144,75 @@ def edasi():
     
 
 def näita_lõppu():
-    """Näitab mängu lõpptulemust aknas."""
+    """Näitab mängu lõpptulemust ja vastavat pilti aknas."""
     lõpp = määra_lõpp(ressursid)
+    
+    #enneaegne lõpp = ressursid on otsas#
+    if ressursid["raha"] <= 0 and ressursid["aeg"] <= 0:
+        tekst = """HALB LÕPP
 
-    küsimuse_tekst.config(text=lõpp)
+Kahjuks said sinu raha ja aeg otsa ning mäng on lõppenud.
+
+Teadusrühmal ei õnnestunud epideemiat peatada.
+Viirus levis edasi, nõudes miljoneid inimelusid.
+
+Proovi uuesti ja kasuta oma ressursse mõistlikumalt!"""
+        pildi_fail = "pildid\halb.jpg"
+
+    elif ressursid["raha"] <= 0:
+        tekst = """HALB LÕPP
+
+Kahjuks sai sinu raha otsa ning mäng on lõppenud.
+
+Teadusrühmal ei õnnestunud epideemiat peatada.
+Viirus levis edasi, nõudes miljoneid inimelusid.
+
+Proovi uuesti ja kasuta oma ressursse mõistlikumalt!"""
+        pildi_fail = "pildid\halb.jpg"
+
+    elif ressursid["aeg"] <= 0:
+        tekst = """HALB LÕPP
+
+Kahjuks sai sinu aeg otsa ning mäng on lõppenud.
+
+Teadusrühmal ei õnnestunud epideemiat peatada.
+Viirus levis edasi, nõudes miljoneid inimelusid.
+
+Proovi uuesti ja kasuta oma ressursse mõistlikumalt!"""
+        pildi_fail = "pildid\halb.jpg"
+        
+    #tavaline lõpu määramine#
+    elif lõpp == "PARIM LÕPP":
+        tekst = """PARIM LÕPP
+
+Palju õnne, jõudsid parima lõpuni!
+Maailm on päästetud ja epideemia on täielikult peatatud.
+Inimkond naaseb järk-järgult tavapärase elu juurde."""
+        pildi_fail = "pildid\parim.jpg"
+
+    elif lõpp == "HEA LÕPP":
+        tekst = """HEA LÕPP
+
+Tubli, jõudsid hea lõpuni!
+Sul õnnestus päästa 90% elanikkonnast.
+Viiruse levikut õnnestus märkimisväärselt aeglustada,
+kuid epideemiat täielikult peatada ei suudetud."""
+        pildi_fail = "pildid\hea.jpg"
+
+    else:
+        tekst = """HALB LÕPP
+
+Kahjuks jõudsid halva lõpuni.
+Epideemia levis edasi, nõudes miljoneid inimelusid.
+Inimkond sureb välja."""
+        pildi_fail = "pildid\halb.jpg"
+
+    näita_pilti(pildi_fail)
+    küsimuse_tekst.config(text=tekst)
     a_nupp.grid_remove()
     b_nupp.grid_remove()
     edasi_nupp.grid_remove()
+    uuesti_nupp.grid()
     
     
 def näita_ressursse():
@@ -147,13 +224,98 @@ def näita_ressursse():
     tekst += " | Karisma: " + str(ressursid["karisma"])
 
     ressursside_tekst.config(text=tekst)
+    
+    
+def näita_sissejuhatust():
+    """Näitab mängu sissejuhatust, mängureegleid ja vastavaid pilte."""
+    global sissejuhatuse_samm
+
+    if sissejuhatuse_samm == 1:
+        tekst = """2035. aasta.
+
+Maailma on haaranud uue, kolmandasse ohurühma kuuluva viiruse põhjustatud epideemia. Viirus ohustab igas vanuses inimesi ja levib kiiresti.
+
+Haiguse peamised sümptomid on tugev köha, pearinglus, iiveldus, oksendamine ja iseloomulik must lööve kehal. Viirus levib piisknakkuse teel ja otsesel kokkupuutel kahjustatud nahapiirkondadega.
+
+Olemasolevad ravimeetodid võimaldavad haiguse kulgu leevendada, kuid ei taga tervenemist. Eriti ohtlik on viirus eakatele, nõrgenenud immuunsüsteemiga inimestele ning neile, kes ei saa õigel ajal arstiabi.
+
+Uue viiruse vastu ei ole veel tõhusat vaktsiini."""
+        näita_pilti("pildid\s1.jpg")
+
+    elif sissejuhatuse_samm == 2:
+        tekst = """Epideemiaga võitlemiseks moodustati rahvusvaheline teadusrühm, kuhu kuuluvad maailma parimad teadlased. Sina oled nende suurvaimude juht ning sinu ülesanne on koos oma meeskonnaga välja töötada vaktsiin, peatada epideemia ja päästa maailm.
+
+MÄNGUREEGLID
+
+Sinu käsutuses on kaks piiratud ressurssi – raha ja aeg – ning kolm näitajat – tarkus, tervis ja karisma.
+
+Igas mänguetapis tuleb sul valida kahe tegevusvariandi vahel. Iga otsus võib mõjutada nii ressursside hulka kui ka näitajate väärtusi.
+
+Sinu ülesanne on koguda võimalikult palju näitajate punkte, kasutades olemasolevaid ressursse mõistlikult.
+
+Kui raha või aeg saab otsa, lõpeb mäng enneaegselt.
+
+Mängul on kolm võimalikku lõppu. Sinu eesmärk on jõuda parima lõpuni."""
+        näita_pilti("pildid\s2.jpg")
+
+    elif sissejuhatuse_samm == 3:
+        tekst = """Edu sulle, geenius!
+
+Maailma saatus on sinu kätes!"""
+        pildi_label.grid_remove()
+
+        edasi_nupp.config(text="Alusta mängu",
+                          command=alusta_mängu)
+
+    küsimuse_tekst.config(text=tekst)
+    sissejuhatuse_samm += 1
+    
+    
+def alusta_mängu():
+    """Alustab mängu pärast sissejuhatust."""
+    pildi_label.grid_remove()
+
+    tekst, pilt, a_tekst, b_tekst = järgmise_sammu_parameetrid(
+        küsimused, praegune_samm)
+
+    küsimuse_tekst.config(text=tekst)
+    a_nupp.config(text=a_tekst)
+    b_nupp.config(text=b_tekst)
+
+    a_nupp.grid()
+    b_nupp.grid()
+    ressursside_tekst.grid()
+
+    edasi_nupp.config(text="Edasi", command=edasi)
+
+
+def alusta_uuesti():
+    """Alustab mängu uuesti algusest."""
+    global praegune_samm, ressursid
+
+    praegune_samm = "1"
+
+    ressursid = {
+        "raha": 21,
+        "aeg": 5,
+        "tarkus": 0,
+        "tervis": 1,
+        "karisma": 0
+    }
+
+    valik.set("")
+    näita_ressursse()
+    alusta_mängu()
+
+    edasi_nupp.grid()
+    uuesti_nupp.grid_remove()
 
 
 #PÕHIPROGRAMM#
 küsimused = failist_sõnastikku("tekstifail.txt")
 
 ressursid = {
-    "raha": 20,
+    "raha": 21,
     "aeg": 5,
     "tarkus": 0,
     "tervis": 1,
@@ -171,7 +333,8 @@ mainframe.grid(row=0, column=0)
 
 tekst, pilt, a_tekst, b_tekst = järgmise_sammu_parameetrid(küsimused, praegune_samm)
 
-#ttk.Label(mainframe, text="Epideemia otsustusmäng").grid(row=0, column=0)
+pildi_label = ttk.Label(mainframe)
+pildi_label.grid(row=0, column=0, pady=(0, 10))
 
 küsimuse_tekst = ttk.Label(mainframe, text=tekst, wraplength=700)
 küsimuse_tekst.grid(row=1, column=0)
@@ -187,70 +350,24 @@ b_nupp.grid(row=3, column=0)
 edasi_nupp = ttk.Button(mainframe, text="Edasi", command=edasi)
 edasi_nupp.grid(row=4, column=0)
 
+uuesti_nupp = ttk.Button(mainframe, text="Alusta mängu uuesti",
+                         command=alusta_uuesti)
+uuesti_nupp.grid(row=4, column=0)
+uuesti_nupp.grid_remove()
+
 ressursside_tekst = ttk.Label(mainframe, text="")
 ressursside_tekst.grid(row=5, column=0)
 näita_ressursse()
 
+#SISSEJUHATUS#
+sissejuhatuse_samm = 1
+
+a_nupp.grid_remove()
+b_nupp.grid_remove()
+ressursside_tekst.grid_remove()
+
+edasi_nupp.config(command=näita_sissejuhatust)
+
+näita_sissejuhatust()
+
 root.mainloop()
-
-
-
-# #KONTROLL_PLOKK#
-# 
-# #1. funkts
-# print(len(küsimused)) 
-# print(küsimused["9"][2]["A"]) 
-# 
-# #2. funkts
-# muudatused, järgmine_samm = leia_valiku_parameetrid(küsimused, "7", "A") 
-# print(muudatused) 
-# print(järgmine_samm)
-# 
-# #3. funkts
-# ressursid = {
-#     "raha": 20,
-#     "aeg": 5,
-#     "tarkus": 0,
-#     "tervis": 1,
-#     "karisma": 0
-# }
-# print("Enne:", ressursid)
-# arvuta_ressursid(ressursid, muudatused)
-# print("Pärast:", ressursid)
-# print("Järgmine samm:", järgmine_samm)
-# 
-# #4. funkts
-# print(kontrolli_ressursse(ressursid))
-# ressursid["raha"] = 0
-# print(kontrolli_ressursse(ressursid))
-# 
-# ressursid["raha"] = 20
-# ressursid["aeg"] = 0
-# print(kontrolli_ressursse(ressursid))
-# 
-# #5. funkts
-# ressursid = {
-#     "raha": 20,
-#     "aeg": 5,
-#     "tarkus": 0,
-#     "tervis": 1,
-#     "karisma": 0
-# }
-# 
-# print(määra_lõpp(ressursid))
-# ressursid["raha"] = 10
-# print(määra_lõpp(ressursid))
-# ressursid["aeg"] = 0
-# print(määra_lõpp(ressursid))
-# 
-# #6. funkts
-# tekst, pilt, a_tekst, b_tekst = järgmise_sammu_parameetrid(küsimused, "1")
-# 
-# print("Küsimus:", tekst)
-# print("Pilt:", pilt)
-# print("A:", a_tekst)
-# print("B:", b_tekst)
-
-# #7. funkts
-# print("Praegune samm:", praegune_samm)
-# print("Ressursid:", ressursid)
