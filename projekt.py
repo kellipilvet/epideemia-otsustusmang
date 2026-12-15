@@ -157,7 +157,7 @@ Teadusrühmal ei õnnestunud epideemiat peatada.
 Viirus levis edasi, nõudes miljoneid inimelusid.
 
 Proovi uuesti ja kasuta oma ressursse mõistlikumalt!"""
-        pildi_fail = "pildid\halb.jpg"
+        pildi_fail = "pildid\\halb.jpg"
 
     elif ressursid["raha"] <= 0:
         tekst = """HALB LÕPP
@@ -168,7 +168,7 @@ Teadusrühmal ei õnnestunud epideemiat peatada.
 Viirus levis edasi, nõudes miljoneid inimelusid.
 
 Proovi uuesti ja kasuta oma ressursse mõistlikumalt!"""
-        pildi_fail = "pildid\halb.jpg"
+        pildi_fail = "pildid\\halb.jpg"
 
     elif ressursid["aeg"] <= 0:
         tekst = """HALB LÕPP
@@ -179,7 +179,7 @@ Teadusrühmal ei õnnestunud epideemiat peatada.
 Viirus levis edasi, nõudes miljoneid inimelusid.
 
 Proovi uuesti ja kasuta oma ressursse mõistlikumalt!"""
-        pildi_fail = "pildid\halb.jpg"
+        pildi_fail = "pildid\\halb.jpg"
         
     #tavaline lõpu määramine#
     elif lõpp == "PARIM LÕPP":
@@ -188,7 +188,7 @@ Proovi uuesti ja kasuta oma ressursse mõistlikumalt!"""
 Palju õnne, jõudsid parima lõpuni!
 Maailm on päästetud ja epideemia on täielikult peatatud.
 Inimkond naaseb järk-järgult tavapärase elu juurde."""
-        pildi_fail = "pildid\parim.jpg"
+        pildi_fail = "pildid\\parim.jpg"
 
     elif lõpp == "HEA LÕPP":
         tekst = """HEA LÕPP
@@ -197,7 +197,7 @@ Tubli, jõudsid hea lõpuni!
 Sul õnnestus päästa 90% elanikkonnast.
 Viiruse levikut õnnestus märkimisväärselt aeglustada,
 kuid epideemiat täielikult peatada ei suudetud."""
-        pildi_fail = "pildid\hea.jpg"
+        pildi_fail = "pildid\\hea.jpg"
 
     else:
         tekst = """HALB LÕPP
@@ -205,7 +205,7 @@ kuid epideemiat täielikult peatada ei suudetud."""
 Kahjuks jõudsid halva lõpuni.
 Epideemia levis edasi, nõudes miljoneid inimelusid.
 Inimkond sureb välja."""
-        pildi_fail = "pildid\halb.jpg"
+        pildi_fail = "pildid\\halb.jpg"
 
     näita_pilti(pildi_fail)
     küsimuse_tekst.config(text=tekst)
@@ -240,7 +240,7 @@ Haiguse peamised sümptomid on tugev köha, pearinglus, iiveldus, oksendamine ja
 Olemasolevad ravimeetodid võimaldavad haiguse kulgu leevendada, kuid ei taga tervenemist. Eriti ohtlik on viirus eakatele, nõrgenenud immuunsüsteemiga inimestele ning neile, kes ei saa õigel ajal arstiabi.
 
 Uue viiruse vastu ei ole veel tõhusat vaktsiini."""
-        näita_pilti("pildid\s1.jpg")
+        näita_pilti("pildid\\s1.jpg")
 
     elif sissejuhatuse_samm == 2:
         tekst = """Epideemiaga võitlemiseks moodustati rahvusvaheline teadusrühm, kuhu kuuluvad maailma parimad teadlased. Sina oled nende suurvaimude juht ning sinu ülesanne on koos oma meeskonnaga välja töötada vaktsiin, peatada epideemia ja päästa maailm.
@@ -256,7 +256,7 @@ Sinu ülesanne on koguda võimalikult palju näitajate punkte, kasutades olemaso
 Kui raha või aeg saab otsa, lõpeb mäng enneaegselt.
 
 Mängul on kolm võimalikku lõppu. Sinu eesmärk on jõuda parima lõpuni."""
-        näita_pilti("pildid\s2.jpg")
+        näita_pilti("pildid\\s2.jpg")
 
     elif sissejuhatuse_samm == 3:
         tekst = """Edu sulle, geenius!
