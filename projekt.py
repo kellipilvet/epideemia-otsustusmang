@@ -43,12 +43,12 @@ def näita_pilti(failinimi):
 
 def leia_valiku_parameetrid(sõnastik, sammu_võti, valiku_võti):
     """Leiab valitud vastuse ressursimuutused ja järgmise sammu."""
-    sammu_jär = sõnastik[sammu_võti]
-    valiku_dict = sammu_jär[2]
-    valiku_jär = valiku_dict[valiku_võti]
+    sammu_järjend = sõnastik[sammu_võti]
+    valiku_sõnastik = sammu_järjend[2]
+    valiku_järjend = valiku_sõnastik[valiku_võti]
 
-    muudatused = valiku_jär[1:-1]
-    järgmine_samm = valiku_jär[-1]
+    muudatused = valiku_järjend[1:-1]
+    järgmine_samm = valiku_järjend[-1]
 
     return muudatused, järgmine_samm
 
@@ -94,18 +94,18 @@ def määra_lõpp(ressursid):
 
 def järgmise_sammu_parameetrid(sõnastik, järgmine_samm):
     """Leiab järgmise küsimuse teksti, pildi ja vastusevariandid."""
-    järgmise_sammu_jär = sõnastik[järgmine_samm]
+    järgmise_sammu_järjend = sõnastik[järgmine_samm]
 
-    tekst = järgmise_sammu_jär[0]
-    pilt = järgmise_sammu_jär[1]
+    tekst = järgmise_sammu_järjend[0]
+    pilt = järgmise_sammu_järjend[1]
 
-    valiku_dict = järgmise_sammu_jär[2]
+    valiku_sõnastik = järgmise_sammu_järjend[2]
 
-    a_valik_jär = valiku_dict["A"]
-    a_tekst = a_valik_jär[0]
+    a_valik_järjend = valiku_sõnastik["A"]
+    a_tekst = a_valik_järjend[0]
 
-    b_valik_jär = valiku_dict["B"]
-    b_tekst = b_valik_jär[0]
+    b_valik_järjend = valiku_sõnastik["B"]
+    b_tekst = b_valik_järjend[0]
 
     return tekst, pilt, a_tekst, b_tekst
 
