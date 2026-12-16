@@ -332,7 +332,7 @@ praegune_samm = "1"
 root = Tk()
 root.title("Epideemia otsustusmäng")
 
-#variantide teksti suurus ja stiil#
+#mänguakna kujundus#
 stiil = ttk.Style()
 stiil.theme_use("clam")
 
@@ -357,11 +357,11 @@ stiil.configure("TButton",
 stiil.map("TButton",
           background=[("active", "#41685E")])
 
-##
+#mänguakna põhiraam#
 mainframe = ttk.Frame(root, padding=20)
 mainframe.grid(row=0, column=0)
 
-#küsimuste suurus ja stiil#
+#sisu tsentreerimine#
 root.grid_rowconfigure(0, weight=1)
 root.grid_columnconfigure(0, weight=1)
 
@@ -404,4 +404,5 @@ edasi_nupp.config(command=näita_sissejuhatust)
 
 näita_sissejuhatust()
 
+#graafilise kasutajaliidese käivitamine
 root.mainloop()
