@@ -217,11 +217,11 @@ Inimkond sureb välja."""
     
 def näita_ressursse():
     """Näitab mängija ressursse aknas."""
-    tekst = "Raha: " + str(ressursid["raha"])
-    tekst += " | Aeg: " + str(ressursid["aeg"])
-    tekst += " | Tarkus: " + str(ressursid["tarkus"])
-    tekst += " | Tervis: " + str(ressursid["tervis"])
-    tekst += " | Karisma: " + str(ressursid["karisma"])
+    tekst = "💰 Raha: " + str(ressursid["raha"])
+    tekst += "   ⏳ Aeg: " + str(ressursid["aeg"])
+    tekst += "    │    🧠 Tarkus: " + str(ressursid["tarkus"])
+    tekst += "   ♥ Tervis: " + str(ressursid["tervis"])
+    tekst += "   👥 Karisma: " + str(ressursid["karisma"])
 
     ressursside_tekst.config(text=tekst)
     
@@ -249,11 +249,15 @@ MÄNGUREEGLID
 
 Sinu käsutuses on kaks piiratud ressurssi – raha ja aeg – ning kolm näitajat – tarkus, tervis ja karisma.
 
-Igas mänguetapis tuleb sul valida kahe tegevusvariandi vahel. Iga otsus võib mõjutada nii ressursside hulka kui ka näitajate väärtusi.
+💰 Raha – teadusrühma käsutuses olevad rahalised vahendid.
+⏳ Aeg – epideemiaga võitlemiseks jäänud aeg.
+🧠 Tarkus – kogutud teaduslikud teadmised ning oskus neid teadmisi mõistlikult rakendada.
+♥ Tervis – elanikkonna tervislik seisund ja kaitstus viiruse eest.
+👥 Karisma – ühiskonna usaldus teadusrühma vastu ja teadusrühma suhtlemisoskus.
 
-Sinu ülesanne on koguda võimalikult palju näitajate punkte, kasutades olemasolevaid ressursse mõistlikult.
+Igas mänguetapis tuleb sul valida kahe tegevusvariandi vahel. Iga otsus võib mõjutada nii ressursside hulka kui ka näitajate väärtusi. Sinu ülesanne on koguda võimalikult palju näitajate punkte, kasutades olemasolevaid ressursse mõistlikult.
 
-Kui raha või aeg saab otsa, lõpeb mäng enneaegselt.
+Kui raha või aeg saab otsa, lõpeb mäng enneaegselt!
 
 Mängul on kolm võimalikku lõppu. Sinu eesmärk on jõuda parima lõpuni."""
         näita_pilti("pildid\\s2.jpg")
@@ -328,15 +332,45 @@ praegune_samm = "1"
 root = Tk()
 root.title("Epideemia otsustusmäng")
 
+#variantide teksti suurus ja stiil#
+stiil = ttk.Style()
+stiil.theme_use("clam")
+
+root.configure(bg="#E9EBE8")
+
+stiil.configure("TFrame", background="#E9EBE8")
+
+stiil.configure("TLabel",
+                background="#E9EBE8",
+                foreground="#354C46")
+
+stiil.configure("TRadiobutton",
+                background="#E9EBE8",
+                foreground="#354C46",
+                font=("Arial", 12))
+
+stiil.configure("TButton",
+                background="#527F73",
+                foreground="white",
+                font=("Arial", 12))
+
+stiil.map("TButton",
+          background=[("active", "#41685E")])
+
+##
 mainframe = ttk.Frame(root, padding=20)
 mainframe.grid(row=0, column=0)
+
+#küsimuste suurus ja stiil#
+root.grid_rowconfigure(0, weight=1)
+root.grid_columnconfigure(0, weight=1)
 
 tekst, pilt, a_tekst, b_tekst = järgmise_sammu_parameetrid(küsimused, praegune_samm)
 
 pildi_label = ttk.Label(mainframe)
 pildi_label.grid(row=0, column=0, pady=(0, 10))
 
-küsimuse_tekst = ttk.Label(mainframe, text=tekst, wraplength=700)
+küsimuse_tekst = ttk.Label(mainframe, text=tekst, wraplength=1200, justify="center", font=("Arial", 14))
 küsimuse_tekst.grid(row=1, column=0)
 
 valik = StringVar()
@@ -355,7 +389,7 @@ uuesti_nupp = ttk.Button(mainframe, text="Alusta mängu uuesti",
 uuesti_nupp.grid(row=4, column=0)
 uuesti_nupp.grid_remove()
 
-ressursside_tekst = ttk.Label(mainframe, text="")
+ressursside_tekst = ttk.Label(mainframe, text="", font=("Arial", 11))
 ressursside_tekst.grid(row=5, column=0)
 näita_ressursse()
 
