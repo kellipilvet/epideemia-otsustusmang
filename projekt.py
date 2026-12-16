@@ -367,12 +367,14 @@ root.grid_columnconfigure(0, weight=1)
 
 tekst, pilt, a_tekst, b_tekst = järgmise_sammu_parameetrid(küsimused, praegune_samm)
 
+#pildi ja küsimuse kuvamine#
 pildi_label = ttk.Label(mainframe)
 pildi_label.grid(row=0, column=0, pady=(0, 10))
 
 küsimuse_tekst = ttk.Label(mainframe, text=tekst, wraplength=1200, justify="center", font=("Arial", 14))
 küsimuse_tekst.grid(row=1, column=0)
 
+#vastusevariandid ja mängija valik#
 valik = StringVar()
 
 a_nupp = ttk.Radiobutton(mainframe, text=a_tekst, variable=valik, value="A")
@@ -381,6 +383,7 @@ a_nupp.grid(row=2, column=0)
 b_nupp = ttk.Radiobutton(mainframe, text=b_tekst, variable=valik, value="B")
 b_nupp.grid(row=3, column=0)
 
+#edasi nupp, uuesti nupp#
 edasi_nupp = ttk.Button(mainframe, text="Edasi", command=edasi)
 edasi_nupp.grid(row=4, column=0)
 
@@ -389,6 +392,7 @@ uuesti_nupp = ttk.Button(mainframe, text="Alusta mängu uuesti",
 uuesti_nupp.grid(row=4, column=0)
 uuesti_nupp.grid_remove()
 
+#ressurside ja näitajate kuvamine#
 ressursside_tekst = ttk.Label(mainframe, text="", font=("Arial", 11))
 ressursside_tekst.grid(row=5, column=0)
 näita_ressursse()
