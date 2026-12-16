@@ -4,7 +4,7 @@
 # Programmi käivitamisjuhend:
 # 1. Laadi alla projekti ZIP-fail.
 # 2. Veendu, et failid "projekt.py", "tekstifail.txt" ja kaust
-#    "pildid" asuvad samas kaustas.
+# "pildid" asuvad samas kaustas.
 # 3. Paigalda Pillow teek (Thonnys Tools -> Manage packages).
 # 4. Ava programmifail Thonnys ja käivita programm.
 
